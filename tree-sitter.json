@@ -1,0 +1,31 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "lamd",
+      "camelcase": "Lamd",
+      "title": "LambekD",
+      "scope": "source.lamd",
+      "file-types": ["lamd"],
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm",
+      "injection-regex": "^lamd$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "LambekD surface syntax (.lamd) for tree-sitter",
+    "authors": [{ "name": "Steven Schaefer" }],
+    "links": { "repository": "https://github.com/edom-editor/tree-sitter-lamd" }
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  }
+}

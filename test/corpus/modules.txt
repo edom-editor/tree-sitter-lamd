@@ -1,0 +1,41 @@
+================================================================================
+Module header, imports and qualified names
+================================================================================
+
+module Chars.Section2 (n : Nat) where
+import Prelude
+open import Chars.Base n as B
+f : ↑('a' ⊸ Prelude.Star 'a')
+f a = Prelude.cons a Prelude.nil
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (module_header
+    (qualified_name)
+    (binder
+      (variable)
+      (name)))
+  (import
+    (name))
+  (import
+    (qualified_name)
+    (name)
+    (name))
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (binary
+          (char_literal)
+          (application
+            (qualified_name)
+            (char_literal))))))
+  (clause
+    (name)
+    (variable)
+    (application
+      (application
+        (qualified_name)
+        (name))
+      (qualified_name))))

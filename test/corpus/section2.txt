@@ -1,0 +1,307 @@
+================================================================================
+lamd/Chars/Section2.lamd
+================================================================================
+
+-- The paper's Section 2 figures
+
+-- Figure 5
+data Trace : (s : Fin 3) → L where
+  stop : ↑(Trace 2)
+  1to1 : ↑('a' ⊸ Trace 1 ⊸ Trace 1)
+  1to2 : ↑('b' ⊸ Trace 2 ⊸ Trace 1)
+  0to2 : ↑('c' ⊸ Trace 2 ⊸ Trace 0)
+  0to1 : ↑(Trace 1 ⊸ Trace 0)
+kPrime : ↑('a' ⊗ 'b' ⊸ Trace 0)
+kPrime (a , b) = 0to1 (1to1 a (1to2 b stop))
+
+-- Figure 1
+f : ↑('a' ⊗ 'b' ⊸ ('a' ⊗ 'b') ⊕ 'c')
+f (a , b) = inl (a , b)
+
+-- Figure 3
+g : ↑('a' ⊗ 'b' ⊸ ('a'* ⊗ 'b') ⊕ 'c')
+g (a , b) = inl (cons a nil , b)
+singleton : ↑('a' ⊸ 'a'*)
+singleton a = cons a nil
+gPrime : ↑('a' ⊗ 'b' ⊸ ('a'* ⊗ 'b') ⊕ 'c')
+gPrime (a , b) = inl (singleton a , b)
+
+-- Figure 4
+h : ↑(('a' ⊗ 'a')* ⊸ 'a'*)
+h nil = nil
+h (cons (a1 , a2) as) = cons a1 (cons a2 (h as))  -- two at a time
+
+pairs2 : ↑(('a' ⊗ 'a') ⊗ ('a' ⊗ 'a') ⊸ ('a' ⊗ 'a')*)
+pairs2 (p , q) = cons p (cons q nil)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (data_declaration
+    (name)
+    (binary
+      (binder
+        (variable)
+        (application
+          (name)
+          (name)))
+      (grammar_kind))
+    (constructor
+      (name)
+      (shift
+        (parenthesized
+          (application
+            (name)
+            (name)))))
+    (constructor
+      (name)
+      (shift
+        (parenthesized
+          (binary
+            (char_literal)
+            (binary
+              (application
+                (name)
+                (name))
+              (application
+                (name)
+                (name)))))))
+    (constructor
+      (name)
+      (shift
+        (parenthesized
+          (binary
+            (char_literal)
+            (binary
+              (application
+                (name)
+                (name))
+              (application
+                (name)
+                (name)))))))
+    (constructor
+      (name)
+      (shift
+        (parenthesized
+          (binary
+            (char_literal)
+            (binary
+              (application
+                (name)
+                (name))
+              (application
+                (name)
+                (name)))))))
+    (constructor
+      (name)
+      (shift
+        (parenthesized
+          (binary
+            (application
+              (name)
+              (name))
+            (application
+              (name)
+              (name)))))))
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (binary
+          (binary
+            (char_literal)
+            (char_literal))
+          (application
+            (name)
+            (name))))))
+  (clause
+    (name)
+    (pattern_tuple
+      (variable)
+      (variable))
+    (application
+      (name)
+      (parenthesized
+        (application
+          (application
+            (name)
+            (name))
+          (parenthesized
+            (application
+              (application
+                (name)
+                (name))
+              (name)))))))
+  (comment)
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (binary
+          (binary
+            (char_literal)
+            (char_literal))
+          (binary
+            (parenthesized
+              (binary
+                (char_literal)
+                (char_literal)))
+            (char_literal))))))
+  (clause
+    (name)
+    (pattern_tuple
+      (variable)
+      (variable))
+    (application
+      (injection)
+      (parenthesized
+        (name)
+        (name))))
+  (comment)
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (binary
+          (binary
+            (char_literal)
+            (char_literal))
+          (binary
+            (parenthesized
+              (binary
+                (star
+                  (char_literal))
+                (char_literal)))
+            (char_literal))))))
+  (clause
+    (name)
+    (pattern_tuple
+      (variable)
+      (variable))
+    (application
+      (injection)
+      (parenthesized
+        (application
+          (application
+            (name)
+            (name))
+          (name))
+        (name))))
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (binary
+          (char_literal)
+          (star
+            (char_literal))))))
+  (clause
+    (name)
+    (variable)
+    (application
+      (application
+        (name)
+        (name))
+      (name)))
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (binary
+          (binary
+            (char_literal)
+            (char_literal))
+          (binary
+            (parenthesized
+              (binary
+                (star
+                  (char_literal))
+                (char_literal)))
+            (char_literal))))))
+  (clause
+    (name)
+    (pattern_tuple
+      (variable)
+      (variable))
+    (application
+      (injection)
+      (parenthesized
+        (application
+          (name)
+          (name))
+        (name))))
+  (comment)
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (binary
+          (star
+            (parenthesized
+              (binary
+                (char_literal)
+                (char_literal))))
+          (star
+            (char_literal))))))
+  (clause
+    (name)
+    (variable)
+    (name))
+  (clause
+    (name)
+    (pattern_tuple
+      (variable)
+      (pattern_tuple
+        (variable)
+        (variable))
+      (variable))
+    (application
+      (application
+        (name)
+        (name))
+      (parenthesized
+        (application
+          (application
+            (name)
+            (name))
+          (parenthesized
+            (application
+              (name)
+              (name)))))))
+  (comment)
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (binary
+          (binary
+            (parenthesized
+              (binary
+                (char_literal)
+                (char_literal)))
+            (parenthesized
+              (binary
+                (char_literal)
+                (char_literal))))
+          (star
+            (parenthesized
+              (binary
+                (char_literal)
+                (char_literal))))))))
+  (clause
+    (name)
+    (pattern_tuple
+      (variable)
+      (variable))
+    (application
+      (application
+        (name)
+        (name))
+      (parenthesized
+        (application
+          (application
+            (name)
+            (name))
+          (name))))))

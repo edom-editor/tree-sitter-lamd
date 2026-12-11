@@ -1,0 +1,21 @@
+-- Figure 5
+-- <- comment
+data Trace : (s : Fin 3) → L where
+-- <- keyword
+--    ^ type.definition
+--            ^ variable.parameter
+--                ^ type
+--                    ^ number
+--                       ^ operator
+--                         ^ type.builtin
+--                           ^ keyword
+  stop : ↑(Trace 2)
+  -- <- constructor
+  --     ^ operator
+f : ↑('a' ⊗ 'b' ⊸ ('a' ⊗ 'b') ⊕ 'c')
+-- <- function
+--     ^ string
+f (a , b) = inl (σ a , b)
+--          ^ constructor.builtin
+--               ^ operator
+-- ^ variable.parameter

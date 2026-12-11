@@ -1,0 +1,216 @@
+================================================================================
+Data declaration and layout
+================================================================================
+
+data Trace : (s : Fin 3) → L where
+  stop : ↑(Trace 2)
+  -- a comment inside the body
+  1to1 : ↑('a' ⊸ Trace 1 ⊸ Trace 1)
+kPrime : ↑('a' ⊗ 'b' ⊸ Trace 0)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (data_declaration
+    (name)
+    (binary
+      (binder
+        (variable)
+        (application
+          (name)
+          (name)))
+      (grammar_kind))
+    (constructor
+      (name)
+      (shift
+        (parenthesized
+          (application
+            (name)
+            (name)))))
+    (comment)
+    (constructor
+      (name)
+      (shift
+        (parenthesized
+          (binary
+            (char_literal)
+            (binary
+              (application
+                (name)
+                (name))
+              (application
+                (name)
+                (name))))))))
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (binary
+          (binary
+            (char_literal)
+            (char_literal))
+          (application
+            (name)
+            (name)))))))
+
+================================================================================
+Clauses, patterns and star
+================================================================================
+
+-- Figure 4
+h : ↑(('a' ⊗ 'a')* ⊸ 'a'*)
+h nil = nil
+h (cons (a1 , a2) as) = cons a1 (cons a2 (h as))  -- two at a time
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (binary
+          (star
+            (parenthesized
+              (binary
+                (char_literal)
+                (char_literal))))
+          (star
+            (char_literal))))))
+  (clause
+    (name)
+    (variable)
+    (name))
+  (clause
+    (name)
+    (pattern_tuple
+      (variable)
+      (pattern_tuple
+        (variable)
+        (variable))
+      (variable))
+    (application
+      (application
+        (name)
+        (name))
+      (parenthesized
+        (application
+          (application
+            (name)
+            (name))
+          (parenthesized
+            (application
+              (name)
+              (name)))))))
+  (comment))
+
+================================================================================
+Continuation lines and sorted data
+================================================================================
+
+data Bit = zero | one
+data Ty : L where
+  bigAmp : ↑('&' ⊸ '[' ⊸ ⌈ident _⌉ ⊸ ']' ⊸ Ty
+      ⊸ Ty)
+type Pair (A : L) = A ⊗ A
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (data_declaration
+    (name)
+    (name)
+    (name))
+  (data_declaration
+    (name)
+    (grammar_kind)
+    (constructor
+      (name)
+      (shift
+        (parenthesized
+          (binary
+            (char_literal)
+            (binary
+              (char_literal)
+              (binary
+                (ceiling
+                  (application
+                    (name)
+                    (name)))
+                (binary
+                  (char_literal)
+                  (binary
+                    (name)
+                    (name))))))))))
+  (type_declaration
+    (name)
+    (binder
+      (variable)
+      (grammar_kind))
+    (binary
+      (name)
+      (name))))
+
+================================================================================
+Terms
+================================================================================
+
+f x = λ e. case e of inl t → inl (t , x .π 0) ; inr u → inr tt & inr tt
+g p = let σ n w = p in ↑ (↓ n) ⊕ I ⊕ ⊤ ⊕ ⊥
+k = &[ i : Bool ] 'a' -o 'b' o- 'c'
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clause
+    (name)
+    (variable)
+    (lambda
+      (variable)
+      (case
+        (name)
+        (variable)
+        (application
+          (injection)
+          (parenthesized
+            (name)
+            (projection
+              (name)
+              (name))))
+        (variable)
+        (binary
+          (application
+            (injection)
+            (name))
+          (application
+            (injection)
+            (name))))))
+  (clause
+    (name)
+    (variable)
+    (let
+      (sigma)
+      (variable)
+      (variable)
+      (name)
+      (binary
+        (shift
+          (parenthesized
+            (shift
+              (name))))
+        (binary
+          (unit)
+          (binary
+            (top)
+            (bottom))))))
+  (clause
+    (name)
+    (big_operator
+      (variable)
+      (name)
+      (binary
+        (char_literal)
+        (binary
+          (char_literal)
+          (char_literal))))))

@@ -1,0 +1,255 @@
+================================================================================
+Parameterised data, type synonyms and telescopes
+================================================================================
+
+data Later (A : L) : L where
+  nil : ↑(Later A)
+  shift : ↑(Char ⊸ Box A ⊸ Later A)
+type Box (A : L) = A & Later A
+res : (A : L) → (phi : ↑(Later A ⊸ A)) → ↑(Later ⊤ ⊸ Later A)
+res A phi (shift c p) = shift c
+    (phi (res A phi (p .π 0)) & res A phi (p .π 0))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (data_declaration
+    (name)
+    (binder
+      (variable)
+      (grammar_kind))
+    (grammar_kind)
+    (constructor
+      (name)
+      (shift
+        (parenthesized
+          (application
+            (name)
+            (name)))))
+    (constructor
+      (name)
+      (shift
+        (parenthesized
+          (binary
+            (name)
+            (binary
+              (application
+                (name)
+                (name))
+              (application
+                (name)
+                (name))))))))
+  (type_declaration
+    (name)
+    (binder
+      (variable)
+      (grammar_kind))
+    (binary
+      (name)
+      (application
+        (name)
+        (name))))
+  (signature
+    (name)
+    (binary
+      (binder
+        (variable)
+        (grammar_kind))
+      (binary
+        (binder
+          (variable)
+          (shift
+            (parenthesized
+              (binary
+                (application
+                  (name)
+                  (name))
+                (name)))))
+        (shift
+          (parenthesized
+            (binary
+              (application
+                (name)
+                (top))
+              (application
+                (name)
+                (name))))))))
+  (clause
+    (name)
+    (variable)
+    (variable)
+    (pattern_tuple
+      (variable)
+      (variable)
+      (variable))
+    (application
+      (application
+        (name)
+        (name))
+      (parenthesized
+        (binary
+          (application
+            (name)
+            (parenthesized
+              (application
+                (application
+                  (application
+                    (name)
+                    (name))
+                  (name))
+                (parenthesized
+                  (projection
+                    (name)
+                    (name))))))
+          (application
+            (application
+              (application
+                (name)
+                (name))
+              (name))
+            (parenthesized
+              (projection
+                (name)
+                (name)))))))))
+
+================================================================================
+Indexed sums and products, tokens, shifts
+================================================================================
+
+data Item : L where
+  named : ↑(⌈ident _⌉ ⊸ Rest ⊸ Item)
+count : ↑(Sum ⊸ ⊕[ n : Nat ] ⊤)
+all : ↑(&[ i j : Fin 2 ] Row i ⟜ Row j)
+lift : ↑ I
+low : ↓ Nat -> ↑(⊥ -o I o- ⊤)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (data_declaration
+    (name)
+    (grammar_kind)
+    (constructor
+      (name)
+      (shift
+        (parenthesized
+          (binary
+            (ceiling
+              (application
+                (name)
+                (name)))
+            (binary
+              (name)
+              (name)))))))
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (binary
+          (name)
+          (big_operator
+            (variable)
+            (name)
+            (top))))))
+  (signature
+    (name)
+    (shift
+      (parenthesized
+        (big_operator
+          (variable)
+          (variable)
+          (application
+            (name)
+            (name))
+          (binary
+            (application
+              (name)
+              (name))
+            (application
+              (name)
+              (name)))))))
+  (signature
+    (name)
+    (shift
+      (unit)))
+  (signature
+    (name)
+    (binary
+      (shift
+        (name))
+      (shift
+        (parenthesized
+          (binary
+            (bottom)
+            (binary
+              (unit)
+              (top))))))))
+
+================================================================================
+Terms: lambdas, lets, sums and case
+================================================================================
+
+k x = λ y . λ& z . λ⟜ w . \ v . x
+m p = let (a , b) = p in let ↓ n = a in let σ k u = b in σ k (↑ n)
+c t = case t of inl s → s ; inr u -> inr u
+d t = f ⟜ t + g & h
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (clause
+    (name)
+    (variable)
+    (lambda
+      (variable)
+      (lambda
+        (variable)
+        (lambda
+          (variable)
+          (lambda
+            (variable)
+            (name))))))
+  (clause
+    (name)
+    (variable)
+    (let
+      (pattern_tuple
+        (variable)
+        (variable))
+      (name)
+      (let
+        (variable)
+        (name)
+        (let
+          (sigma)
+          (variable)
+          (variable)
+          (name)
+          (application
+            (application
+              (sigma)
+              (name))
+            (parenthesized
+              (shift
+                (name))))))))
+  (clause
+    (name)
+    (variable)
+    (case
+      (name)
+      (variable)
+      (name)
+      (variable)
+      (application
+        (injection)
+        (name))))
+  (clause
+    (name)
+    (variable)
+    (binary
+      (name)
+      (binary
+        (name)
+        (binary
+          (name)
+          (name))))))
